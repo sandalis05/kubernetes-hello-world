@@ -51,6 +51,9 @@ cat ~/.kube/config | base64 | pbcopy   # macOS — then paste into GitHub Secret
 docker build -t hello-world-csharp .
 docker run -p 8080:8080 hello-world-csharp
 
+minikube start --driver=docker
+minikube service hello-world-svc
+
 # Or plain dotnet
 cd src && dotnet run
 # → http://localhost:5000
@@ -62,4 +65,5 @@ cd src && dotnet run
 kubectl apply -f k8s/deployment.yaml
 kubectl get pods -l app=hello-world   # should show 2/2 Running
 kubectl get svc hello-world-svc       # grab the EXTERNAL-IP
+
 ```
